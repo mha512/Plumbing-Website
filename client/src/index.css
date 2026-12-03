@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Subtle architectural blueprint grid background matching reference */
+.blueprint-grid-bg {
+  background-color: #f3f7fd;
+  background-image:
+    linear-gradient(to right, rgba(29, 99, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 99, 184, 0.055) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+/* Hero clean radial soft-blue glow */
+.hero-clean-bg {
+  background: radial-gradient(circle at 75% 42%, rgba(219, 234, 254, 0.72) 0%, rgba(248, 250, 252, 0.4) 48%, #ffffff 100%);
+}
+
+/* VFX floating & micro-pulse animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 5.6s ease-in-out infinite;
+}
+
+/* VFX card sheen effect on hover */
+.vfx-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.vfx-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.vfx-sheen:hover::after {
+  transform: translateX(260%) skewX(-18deg);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1d63b8;
+}
